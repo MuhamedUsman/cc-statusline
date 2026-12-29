@@ -133,3 +133,8 @@ Your auto-compact window, or the model's full context window if auto-compact is 
 ### Why is the status line blank in an OpenCode Go session?
 
 The OpenCode API could not be reached. The line returns on the next update that succeeds. A bad key or missing subscription shows as `ERROR` instead.
+
+## Alternatives
+
+- [ccstatusline](https://github.com/sirmalloc/ccstatusline)
+- [statusline.sh](https://statusline.sh/) (Freemium)
