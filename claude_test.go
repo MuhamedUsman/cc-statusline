@@ -41,13 +41,13 @@ func TestClaudeString(t *testing.T) {
 		{
 			name:   "expired cache after compaction",
 			status: Claude{cache: &window{Used: 91, Reset: expired}, termWidth: 100},
-			left:   "CACHE: COLD (COMPACTED)",
+			left:   "CACHE: COLD (COMPACT)",
 			right:  "0% (0)",
 		},
 		{
 			name:   "expired cache after tool clearing",
 			status: Claude{cache: &window{Used: 91, Reset: expired}, ctxUsed: 8, ctxTokens: 80_000, termWidth: 100},
-			left:   "CACHE: COLD (TOOL-CLEARED)",
+			left:   "CACHE: COLD (TOOL-PRUNED)",
 			right:  "8% (80K)",
 		},
 		{

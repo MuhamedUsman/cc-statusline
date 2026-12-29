@@ -98,9 +98,9 @@ func (c Claude) String() string {
 		case c.uncached != nil:
 			override = fmt.Sprintf("%s (%s)", red.Render("COLD"), white.Render(formatTokens(*c.uncached)))
 		case c.uncached == nil && c.ctxUsed == 0:
-			override = fmt.Sprintf("%s (%s)", yellow.Render("COLD"), white.Render("COMPACTED"))
+			override = fmt.Sprintf("%s (%s)", yellow.Render("COLD"), white.Render("COMPACT"))
 		default: // old tool output got cleared
-			override = fmt.Sprintf("%s (%s)", red.Render("COLD"), white.Render("TOOL-CLEARED"))
+			override = fmt.Sprintf("%s (%s)", red.Render("COLD"), white.Render("TOOL-PRUNED"))
 		}
 		cache = c.cache.view(lblCache, true, &override)
 	}

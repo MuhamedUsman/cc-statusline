@@ -131,7 +131,7 @@ Each reply that uses the cache renews it, so the expiry moves forward as you wor
 
 The cache has expired. Your next prompt is processed without it, which uses more of your limits. After the reply, the hit rate and a new expiry time appear.
 
-The brackets show how many tokens the next prompt will cache again, like `COLD (45K)`. That number isn't known right after `/compact`, which shows `COLD (COMPACTED)`, or after Claude Code clears old tool results, which shows `COLD (TOOL-CLEARED)`.
+The brackets show how many tokens the next prompt will cache again, like `COLD (45K)`. That number isn't known right after `/compact`, which shows `COLD (COMPACT)`, or after Claude Code clears old tool results, which shows `COLD (TOOL-PRUNED)`.
 
 </details>
 
