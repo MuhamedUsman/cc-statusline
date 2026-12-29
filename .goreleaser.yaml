@@ -14,7 +14,7 @@ builds: # defaults to darwin, linux, windows (arm64, amd64, 386)
   - env:
       - CGO_ENABLED=0
     ldflags:
-      - -s -w -X main.version={{ .Version }}
+      - -s -w -X main.version={{ .Tag }}
     mod_timestamp: "{{ .CommitTimestamp }}"
 
 universal_binaries:
@@ -42,24 +42,26 @@ signs:
   - artifacts: checksum
 
 changelog:
-  disable: true
+  use: github # both tags must be on GitHub
+  format: "{{ .SHA }} {{ .Message }}{{ if .Logins }} ({{ .Logins | englishJoin }}){{ end }}"
+  sort: asc
+  abbrev: 7
+  groups:
+    - title: Features
+      regexp: '^feat(\(.+\))?!?:'
+      order: 0
+    - title: Bug Fixes
+      regexp: '^fix(\(.+\))?!?:'
+      order: 1
+    - title: Others
+      order: 999
+  filters:
+    exclude: # not visible to users
+      - '^(docs|test|refactor|build|ci|chore)(\(.+\))?:'
 
 release:
   draft: false
   use_existing_draft: false
   replace_existing_artifacts: true
   mode: keep-existing
-  header: |
-    # {{ .ProjectName }} {{ .Version }}
-
-    ## Bug Fixes
-
-    - Usage sections no longer disappear when the terminal width is unknown, as on older Claude Code versions
-    - Long OpenCode Go errors are shortened to fit narrow terminals
-
-    See the [README](https://github.com/MuhamedUsman/cc-statusline#readme) for installation and setup.
-
-  footer: |
-    ---
-
-    _Feedback and contributions are much appreciated!_
+  # header and footer are in .release/, passed as flags
