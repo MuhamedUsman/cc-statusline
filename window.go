@@ -20,9 +20,10 @@ const (
 )
 
 // window is a usage limit or the prompt cache, nil when not reported.
+// Fields are exported so they can be cached as JSON.
 type window struct {
-	used  float64   // in %age
-	reset time.Time // when it resets, or expires for the cache
+	Used  float64   // in %age
+	Reset time.Time // when it resets, or expires for the cache
 }
 
 // view renders the window as "LABEL: 24% (9:00PM)", or "" when w is nil.
@@ -34,7 +35,7 @@ func (w *window) view(lbl label, flipTint bool, override *string) string {
 	case w == nil:
 		return ""
 	default:
-		return fmt.Sprintf("%s: %s (%s)", lbl, glamorize(w.used, flipTint), white.Render(fmtTime(w.reset)))
+		return fmt.Sprintf("%s: %s (%s)", lbl, glamorize(w.Used, flipTint), white.Render(fmtTime(w.Reset)))
 	}
 }
 

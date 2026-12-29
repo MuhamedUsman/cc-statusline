@@ -4,11 +4,9 @@ import (
 	"flag"
 	"fmt"
 	"log/slog"
-	"net/http"
 	"os"
 	"runtime/debug"
 	"strings"
-	"time"
 )
 
 const binaryTitle = "ClaudeCode Statusline"
@@ -16,7 +14,6 @@ const binaryTitle = "ClaudeCode Statusline"
 var version string
 
 func init() {
-	http.DefaultClient.Timeout = 5 * time.Second
 	flag.BoolFunc("version", "print version and exit", func(s string) error {
 		if version != "" {
 			fmt.Printf("%s (%s)\n", version, binaryTitle)

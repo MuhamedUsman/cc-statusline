@@ -1,6 +1,6 @@
 module github.com/MuhamedUsman/cc-statusline
 
-go 1.27.5
+go 1.27
 
 require (
 	charm.land/lipgloss/v2 v2.1.1
