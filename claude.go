@@ -84,7 +84,7 @@ func newClaude() (Claude, error) {
 func (c Claude) String() string {
 	var (
 		left    string
-		right   = c.ctx() // 4 spaces
+		right   = c.ctx()
 		cache   = c.cache.view(lblCache, true, nil)
 		session = c.Session.view(lblSession, false, nil)
 		weekly  = c.Weekly.view(lblWeekly, false, nil)
@@ -101,7 +101,7 @@ func (c Claude) String() string {
 
 func (c Claude) ctx() string {
 	return fmt.Sprintf(
-		"%s (%s)", // spaces for ease of readability
+		"%s (%s)",
 		glamorize(c.ctxUsed, false),
 		white.Render(formatTokens(c.ctxTokens)),
 	)

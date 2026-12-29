@@ -49,6 +49,15 @@ func TestOpencodeString(t *testing.T) {
 			left:  "SESSION: …",
 			right: "0% (0)",
 		},
+		{
+			name: "long error in a narrow terminal",
+			status: opencode{
+				Claude: Claude{termWidth: 30},
+				ErrMsg: new("AuthError — Unauthorized"),
+			},
+			left:  "ERROR: AuthError — …",
+			right: "0% (0)",
+		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

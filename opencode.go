@@ -105,7 +105,7 @@ func (o opencode) String() string {
 		weekly  = o.Weekly.view(lblWeekly, false, nil)
 		monthly = o.Monthly.view(lblMonthly, false, nil)
 		left    = join(session, weekly, monthly)
-		right   = o.ctx() // 4 spaces
+		right   = o.ctx()
 	)
 	if o.ErrMsg != nil {
 		left = fmt.Sprintf("%s: %s", lblError, red.Render(*o.ErrMsg))

@@ -54,6 +54,12 @@ func TestClaudeString(t *testing.T) {
 			left:  "CACHE: COLD | SESSI…",
 			right: "0% (0)",
 		},
+		{
+			name:   "unknown width",
+			status: Claude{Session: &window{Used: 24, Reset: hours}},
+			left:   "SESSION: 24% (" + fmtTime(hours) + ")",
+			right:  "0% (0)",
+		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -62,10 +68,14 @@ func TestClaudeString(t *testing.T) {
 	}
 }
 
-// checkLine checks that got has left and right at the ends of a line width wide.
+// checkLine checks that got has left and right at the ends of a line width wide,
+// or joined when the width is unknown.
 func checkLine(t *testing.T, got, left, right string, width int) {
 	t.Helper()
-	want := left + strings.Repeat(" ", width-ansi.StringWidth(left+right)) + right
+	want := left + " | " + right
+	if width > 0 {
+		want = left + strings.Repeat(" ", width-ansi.StringWidth(left+right)) + right
+	}
 	if got = ansi.Strip(got); got != want {
 		t.Errorf("\n got: %q\nwant: %q", got, want)
 	}
