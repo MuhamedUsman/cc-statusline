@@ -27,10 +27,11 @@ func init() {
 		os.Exit(0)
 		return nil
 	})
-	flag.Parse()
 }
 
 func main() {
+	flag.Parse()
+
 	cs, err := newClaude()
 	if err != nil {
 		slog.Error("failed to build claude status line", "error", err)
@@ -45,5 +46,6 @@ func main() {
 		fmt.Print(ocs)
 		return
 	}
+
 	fmt.Print(cs)
 }
