@@ -143,6 +143,13 @@ Your auto-compact window, or the model's full context window if auto-compact is 
 </details>
 
 <details>
+<summary>Why does the context show <code>UPDATING…</code>?</summary>
+
+A reply is still running, and Claude Code reports no context until it finishes. This was seen with OpenCode Go. The numbers come back with the reply.
+
+</details>
+
+<details>
 <summary>What do the colors mean?</summary>
 
 | Color | Limits and context | Cache |

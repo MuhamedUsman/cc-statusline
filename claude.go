@@ -114,6 +114,11 @@ func (c Claude) String() string {
 }
 
 func (c Claude) ctx() string {
+	// zeros are sent while a reply is running; opencode specific.
+	// uncached is nil after compaction, so this condition holds
+	if c.ctxTokens == 0 && c.ctxUsed == 0 && c.uncached != nil {
+		return "UPDATING…"
+	}
 	return fmt.Sprintf(
 		"%s (%s)",
 		glamorize(c.ctxUsed, false),

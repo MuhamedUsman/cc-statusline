@@ -41,6 +41,14 @@ func TestOpencodeString(t *testing.T) {
 			right: "0% (0)",
 		},
 		{
+			name: "context while a reply is running",
+			status: opencode{
+				Claude: Claude{Session: &window{Used: 5, Reset: hours}, uncached: new(20_000), termWidth: 100},
+			},
+			left:  "SESSION: 5% (" + fmtTime(hours) + ")",
+			right: "UPDATING…",
+		},
+		{
 			name: "narrow terminal",
 			status: opencode{
 				Claude:  Claude{Session: &window{Used: 5, Reset: hours}, termWidth: 20},
