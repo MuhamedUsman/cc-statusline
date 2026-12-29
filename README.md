@@ -81,11 +81,15 @@ export OPENCODE_API_KEY="your-key"
 
 ## FAQ
 
-### Why does it only show `0% (0)`?
+<details>
+<summary>Why does it only show <code>0% (0)</code>?</summary>
 
 Your Claude Code is too old. Run `claude update`, then restart it. All sections need version 2.1.251 or later.
 
-### What does each label mean?
+</details>
+
+<details>
+<summary>What does each label mean?</summary>
 
 | Label | Percentage | In brackets |
 | --- | --- | --- |
@@ -95,7 +99,10 @@ Your Claude Code is too old. Run `claude update`, then restart it. All sections 
 | `MONTH` | Monthly limit used, OpenCode Go only | When it resets |
 | Right side, no label | Context used | Tokens in context |
 
-### Why is the bracket sometimes a time, a day or a date?
+</details>
+
+<details>
+<summary>Why is the bracket sometimes a time, a day or a date?</summary>
 
 It depends on how far away the moment is, in your local time zone:
 
@@ -107,19 +114,31 @@ It depends on how far away the moment is, in your local time zone:
 
 So `WEEK` shows a day at first, then a clock time on its last day.
 
-### Why does the CACHE time keep moving?
+</details>
+
+<details>
+<summary>Why does the CACHE time keep moving?</summary>
 
 Each reply that uses the cache renews it, so the expiry moves forward as you work. The limit resets don't move with each reply.
 
-### What does `CACHE: COLD` mean?
+</details>
+
+<details>
+<summary>What does <code>CACHE: COLD</code> mean?</summary>
 
 The cache has expired. Your next prompt is processed without it, which uses more of your limits. After the reply, the hit rate and a new expiry time appear.
 
-### What is the context percentage measured against?
+</details>
+
+<details>
+<summary>What is the context percentage measured against?</summary>
 
 Your auto-compact window, or the model's full context window if auto-compact is off. It can therefore be higher than the token count suggests. Both numbers are from the last reply.
 
-### What do the colors mean?
+</details>
+
+<details>
+<summary>What do the colors mean?</summary>
 
 | Color | Limits and context | Cache |
 | --- | --- | --- |
@@ -128,15 +147,23 @@ Your auto-compact window, or the model's full context window if auto-compact is 
 | Orange | 50% to 75% | 25% to 50% |
 | Red | 75% and above | 25% and below |
 
-### Why are some sections missing?
+</details>
+
+<details>
+<summary>Why are some sections missing?</summary>
 
 - Claude Code reports usage only after the first reply in a session.
 - `SESSION` and `WEEK` need a Claude subscription or OpenCode Go. They don't appear with a Claude API key.
 - `CACHE` is not shown for OpenCode Go.
 
-### Why is the status line blank in an OpenCode Go session?
+</details>
+
+<details>
+<summary>Why is the status line blank in an OpenCode Go session?</summary>
 
 The OpenCode API could not be reached. The line returns on the next update that succeeds. A bad key or missing subscription shows as `ERROR` instead.
+
+</details>
 
 ## Alternatives
 
