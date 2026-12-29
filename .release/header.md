@@ -1,5 +1,5 @@
-# Know what a cold cache costs
+# No more empty context mid-reply
 
-`CACHE: COLD` now shows how many tokens your next prompt will cache again, like `COLD (45K)`. If that number isn't known, it tells you why: `COMPACT` (conversation compacted) or `TOOL-PRUNED` (old tool results cleared).
+In OpenCode Go sessions, the context could drop to `0% (0)` while a reply was running. It now shows `UPDATING…` until the real numbers are back.
 
 See the [README](https://github.com/MuhamedUsman/cc-statusline#readme) for installation and setup.
