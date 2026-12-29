@@ -5,11 +5,7 @@ import (
 	"fmt"
 	"os"
 	"strconv"
-	"strings"
 	"time"
-
-	"charm.land/lipgloss/v2"
-	"github.com/charmbracelet/x/ansi"
 )
 
 // Claude holds subset of schema that Claude injects through stdin.
@@ -87,28 +83,25 @@ func newClaude() (Claude, error) {
 // It joins the left & right parts with padding to fit the terminal width.
 func (c Claude) String() string {
 	var (
-		left, pad string
-		right     = c.ctx() // 4 spaces
-		cache     = c.cache.view(lblCache, true, nil)
-		session   = c.Session.view(lblSession, false, nil)
-		weekly    = c.Weekly.view(lblWeekly, false, nil)
+		left    string
+		right   = c.ctx() // 4 spaces
+		cache   = c.cache.view(lblCache, true, nil)
+		session = c.Session.view(lblSession, false, nil)
+		weekly  = c.Weekly.view(lblWeekly, false, nil)
 	)
 	if c.cache != nil && time.Until(c.cache.Reset) <= 0 {
 		cache = c.cache.view(lblCache, true, new(red.Render("COLD")))
 	}
-	left = joinWindows(cache, session, weekly)
+	left = join(cache, session, weekly)
 	if left == "" {
 		left = fmt.Sprintf("%s: %s", lblNotice, white.Render("Complete usage will appear after next prompt…"))
 	}
-	left = ansi.Truncate(left, c.termWidth-lipgloss.Width(right), "…")
-
-	pad = strings.Repeat(" ", max(0, (c.termWidth-lipgloss.Width(left+right))))
-	return left + pad + right
+	return padSections(c.termWidth, left, right)
 }
 
 func (c Claude) ctx() string {
 	return fmt.Sprintf(
-		"    %s (%s)", // spaces for ease of readability
+		"%s (%s)", // spaces for ease of readability
 		glamorize(c.ctxUsed, false),
 		white.Render(formatTokens(c.ctxTokens)),
 	)

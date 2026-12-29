@@ -52,17 +52,14 @@ release:
   header: |
     # {{ .ProjectName }} {{ .Version }}
 
-      **Initial Release**
+    ## Bug Fixes
 
-    A status line for Claude Code. It shows your cache hit rate, usage limits with reset times, and context usage. In OpenCode Go sessions, it shows your OpenCode limits instead.
-
-    ```
-    CACHE: 91% (2:34AM) | SESSION: 24% (4:14AM) | WEEK: 41% (FRI)          8% (80K)
-    ```
+    - Usage sections no longer disappear when the terminal width is unknown, as on older Claude Code versions
+    - Long OpenCode Go errors are shortened to fit narrow terminals
 
     See the [README](https://github.com/MuhamedUsman/cc-statusline#readme) for installation and setup.
 
   footer: |
     ---
 
-    **Feedback and contributions are much appreciated!**
+    _Feedback and contributions are much appreciated!_

@@ -8,11 +8,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
-	"strings"
 	"time"
-
-	"charm.land/lipgloss/v2"
-	"github.com/charmbracelet/x/ansi"
 )
 
 const (
@@ -105,18 +101,16 @@ func newOpencode(cs Claude) (opencode, error) {
 // It joins the left & right parts with padding to fit the terminal width.
 func (o opencode) String() string {
 	var (
-		pad     string
 		session = o.Session.view(lblSession, false, nil)
 		weekly  = o.Weekly.view(lblWeekly, false, nil)
 		monthly = o.Monthly.view(lblMonthly, false, nil)
+		left    = join(session, weekly, monthly)
 		right   = o.ctx() // 4 spaces
-		left    = ansi.Truncate(joinWindows(session, weekly, monthly), o.termWidth-lipgloss.Width(right), "…")
 	)
 	if o.ErrMsg != nil {
 		left = fmt.Sprintf("%s: %s", lblError, red.Render(*o.ErrMsg))
 	}
-	pad = strings.Repeat(" ", max(0, (o.termWidth-lipgloss.Width(left+right))))
-	return left + pad + right
+	return padSections(o.termWidth, left, right)
 }
 
 func decodeOpencode4xxResp(oc *opencode, respStatus string, r io.Reader) {

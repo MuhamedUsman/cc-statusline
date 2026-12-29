@@ -5,6 +5,9 @@ import (
 	"slices"
 	"strings"
 	"time"
+
+	"charm.land/lipgloss/v2"
+	"github.com/charmbracelet/x/ansi"
 )
 
 // label names a section of the status line.
@@ -39,10 +42,21 @@ func (w *window) view(lbl label, flipTint bool, override *string) string {
 	}
 }
 
-// joinWindows joins the given views into a single string, separated by " | "
-func joinWindows(views ...string) string {
+// join joins the given views into a single string, separated by " | "
+func join(views ...string) string {
 	views = slices.DeleteFunc(views, func(v string) bool { return v == "" })
 	return strings.Join(views, " | ")
+}
+
+// padSections pads the left & right sections of a status line to the given width
+func padSections(width int, left, right string) string {
+	if width <= 0 {
+		return join(left, right)
+	}
+	right = "    " + right // spacing for readability
+	left = ansi.Truncate(left, width-lipgloss.Width(right), "…")
+	pad := strings.Repeat(" ", max(0, width-lipgloss.Width(left+right)))
+	return left + pad + right
 }
 
 // fmtTime returns the human-readable string representation of the reset time
