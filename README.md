@@ -81,6 +81,10 @@ export OPENCODE_API_KEY="your-key"
 
 ## FAQ
 
+### Why does it only show `0% (0)`?
+
+Your Claude Code is too old. Run `claude update`, then restart it. All sections need version 2.1.251 or later.
+
 ### What does each label mean?
 
 | Label | Percentage | In brackets |
