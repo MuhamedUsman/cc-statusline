@@ -9,21 +9,21 @@ import (
 	"strings"
 )
 
-const binaryTitle = "ClaudeCode Statusline"
+const appTitle = "ClaudeCode Statusline"
 
 var version string
 
 func init() {
 	flag.BoolFunc("version", "print version and exit", func(s string) error {
 		if version != "" {
-			fmt.Printf("%s (%s)\n", version, binaryTitle)
+			fmt.Printf("%s (%s)\n", version, appTitle)
 			os.Exit(0)
 		}
 		if info, ok := debug.ReadBuildInfo(); ok && info.Main.Version != "" {
-			fmt.Printf("%s (%s)\n", info.Main.Version, binaryTitle)
+			fmt.Printf("%s (%s)\n", info.Main.Version, appTitle)
 			os.Exit(0)
 		}
-		fmt.Printf("UNKNOWN (%s)\n", binaryTitle)
+		fmt.Printf("UNKNOWN (%s)\n", appTitle)
 		os.Exit(0)
 		return nil
 	})
