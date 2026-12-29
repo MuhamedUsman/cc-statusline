@@ -82,9 +82,11 @@ export OPENCODE_API_KEY="your-key"
 ## FAQ
 
 <details>
-<summary>Why does it only show <code>0% (0)</code>?</summary>
+<summary>Why does the <code>NOTICE</code> stay, or <code>CACHE</code> never appear?</summary>
 
-Your Claude Code is too old. Run `claude update`, then restart it. All sections need version 2.1.251 or later.
+Your Claude Code is probably too old. Run `claude update`, then restart it. All sections need version 2.1.251 or later.
+
+In a new session, both are normal until the first reply. `CACHE` is never shown for OpenCode Go.
 
 </details>
 
