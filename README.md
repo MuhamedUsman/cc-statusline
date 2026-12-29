@@ -63,7 +63,8 @@ Add this to `~/.claude/settings.json`, with the path from your install:
 {
   "statusLine": {
     "type": "command",
-    "command": "~/.local/bin/cc-statusline"
+    "command": "~/.local/bin/cc-statusline",
+    "refreshInterval": 10
   }
 }
 ```

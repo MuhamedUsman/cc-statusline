@@ -52,7 +52,8 @@ Add this to ~/.claude/settings.json:
 
   "statusLine": {
     "type": "command",
-    "command": "$command"
+    "command": "$command",
+    "refreshInterval": 10
   }
 "@
 }

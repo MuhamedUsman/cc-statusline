@@ -62,7 +62,8 @@ Add this to ~/.claude/settings.json:
 
   "statusLine": {
     "type": "command",
-    "command": "$dir/$name"
+    "command": "$dir/$name",
+    "refreshInterval": 10
   }
 EOF
 }
