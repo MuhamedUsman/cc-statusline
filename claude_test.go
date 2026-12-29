@@ -34,9 +34,21 @@ func TestClaudeString(t *testing.T) {
 		},
 		{
 			name:   "expired cache",
-			status: Claude{cache: &window{Used: 91, Reset: expired}, termWidth: 100},
-			left:   "CACHE: COLD",
+			status: Claude{cache: &window{Used: 91, Reset: expired}, uncached: new(45_000), termWidth: 100},
+			left:   "CACHE: COLD (45K)",
 			right:  "0% (0)",
+		},
+		{
+			name:   "expired cache after compaction",
+			status: Claude{cache: &window{Used: 91, Reset: expired}, termWidth: 100},
+			left:   "CACHE: COLD (COMPACTED)",
+			right:  "0% (0)",
+		},
+		{
+			name:   "expired cache after tool clearing",
+			status: Claude{cache: &window{Used: 91, Reset: expired}, ctxUsed: 8, ctxTokens: 80_000, termWidth: 100},
+			left:   "CACHE: COLD (TOOL-CLEARED)",
+			right:  "8% (80K)",
 		},
 		{
 			name:   "nothing reported",
@@ -49,9 +61,10 @@ func TestClaudeString(t *testing.T) {
 			status: Claude{
 				cache:     &window{Used: 91, Reset: expired},
 				Session:   &window{Used: 24, Reset: hours},
+				uncached:  new(45_000),
 				termWidth: 30,
 			},
-			left:  "CACHE: COLD | SESSI…",
+			left:  "CACHE: COLD (45K) |…",
 			right: "0% (0)",
 		},
 		{

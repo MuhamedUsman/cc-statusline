@@ -18,6 +18,7 @@ type Claude struct {
 	Session   *window // 5hr window used in %age & resets at
 	Weekly    *window // weekly limit used in %age & resets at
 	cache     *window // cache hit ratio & expires at
+	uncached  *int    // tokens to re-cache when cold, nil after compaction or tool clearing
 	ctxUsed   float64 // context used in %age
 	ctxTokens int     // token count filling the window
 	termWidth int     // width for statusline rendering
@@ -31,8 +32,9 @@ func newClaude() (Claude, error) {
 			UsedPercentage   float64 `json:"used_percentage"`
 		} `json:"context_window"`
 		PromptCache *struct {
-			ExpiresAt int     `json:"expires_at"`
-			HitRatio  float64 `json:"hit_ratio"`
+			HitRatio            float64 `json:"hit_ratio"`
+			ExpiresAt           int     `json:"expires_at"`
+			RecacheTokensIfCold *int    `json:"recache_tokens_if_cold"`
 		} `json:"prompt_cache"`
 		RateLimits *struct {
 			FiveHour *struct {
@@ -58,6 +60,7 @@ func newClaude() (Claude, error) {
 			Used:  s.PromptCache.HitRatio * 100,
 			Reset: time.Unix(int64(s.PromptCache.ExpiresAt), 0),
 		}
+		c.uncached = s.PromptCache.RecacheTokensIfCold
 	}
 	if s.RateLimits != nil {
 		if s.RateLimits.FiveHour != nil {
@@ -83,19 +86,30 @@ func newClaude() (Claude, error) {
 // It joins the left & right parts with padding to fit the terminal width.
 func (c Claude) String() string {
 	var (
-		left    string
-		right   = c.ctx()
-		cache   = c.cache.view(lblCache, true, nil)
-		session = c.Session.view(lblSession, false, nil)
-		weekly  = c.Weekly.view(lblWeekly, false, nil)
+		override, left string
+		right          = c.ctx()
+		cache          = c.cache.view(lblCache, true, nil)
+		session        = c.Session.view(lblSession, false, nil)
+		weekly         = c.Weekly.view(lblWeekly, false, nil)
 	)
+
 	if c.cache != nil && time.Until(c.cache.Reset) <= 0 {
-		cache = c.cache.view(lblCache, true, new(red.Render("COLD")))
+		switch {
+		case c.uncached != nil:
+			override = fmt.Sprintf("%s (%s)", red.Render("COLD"), white.Render(formatTokens(*c.uncached)))
+		case c.uncached == nil && c.ctxUsed == 0:
+			override = fmt.Sprintf("%s (%s)", yellow.Render("COLD"), white.Render("COMPACTED"))
+		default: // old tool output got cleared
+			override = fmt.Sprintf("%s (%s)", red.Render("COLD"), white.Render("TOOL-CLEARED"))
+		}
+		cache = c.cache.view(lblCache, true, &override)
 	}
+
 	left = join(cache, session, weekly)
 	if left == "" {
 		left = fmt.Sprintf("%s: %s", lblNotice, white.Render("Complete usage will appear after next prompt…"))
 	}
+
 	return padSections(c.termWidth, left, right)
 }
 
