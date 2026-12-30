@@ -113,15 +113,14 @@ func (c Claude) String() string {
 	return padSections(c.termWidth, left, right)
 }
 
-func (c Claude) ctx() string {
-	// zeros are sent while a reply is running; opencode specific.
-	// uncached is nil after compaction, so this condition holds
-	if c.ctxTokens == 0 && c.ctxUsed == 0 && c.uncached != nil {
-		return "UPDATING…"
+// ctx returns the context usage only when it's reported
+func (c Claude) ctx() (s string) {
+	if c.ctxTokens != 0 || c.ctxUsed != 0 {
+		s = fmt.Sprintf(
+			"%s (%s)",
+			glamorize(c.ctxUsed, false),
+			white.Render(formatTokens(c.ctxTokens)),
+		)
 	}
-	return fmt.Sprintf(
-		"%s (%s)",
-		glamorize(c.ctxUsed, false),
-		white.Render(formatTokens(c.ctxTokens)),
-	)
+	return
 }

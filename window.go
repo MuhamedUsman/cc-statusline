@@ -53,7 +53,9 @@ func padSections(width int, left, right string) string {
 	if width <= 0 {
 		return join(left, right)
 	}
-	right = "    " + right // spacing for readability
+	if right != "" {
+		right = "    " + right // spacing for readability
+	}
 	left = ansi.Truncate(left, width-lipgloss.Width(right), "…")
 	pad := strings.Repeat(" ", max(0, width-lipgloss.Width(left+right)))
 	return left + pad + right

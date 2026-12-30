@@ -42,7 +42,11 @@ func TestClaudeString(t *testing.T) {
 			name:   "expired cache after compaction",
 			status: Claude{cache: &window{Used: 91, Reset: expired}, termWidth: 100},
 			left:   "CACHE: COLD (COMPACT)",
-			right:  "0% (0)",
+		},
+		{
+			name:   "context after a full rewind",
+			status: Claude{cache: &window{Used: 91, Reset: hours}, uncached: new(45_000), termWidth: 100},
+			left:   "CACHE: 91% (" + fmtTime(hours) + ")",
 		},
 		{
 			name:   "expired cache after tool clearing",
@@ -54,7 +58,6 @@ func TestClaudeString(t *testing.T) {
 			name:   "nothing reported",
 			status: Claude{termWidth: 100},
 			left:   "NOTICE: Complete usage will appear after next prompt…",
-			right:  "0% (0)",
 		},
 		{
 			name: "narrow terminal",
@@ -71,9 +74,9 @@ func TestClaudeString(t *testing.T) {
 		},
 		{
 			name:   "unknown width",
-			status: Claude{Session: &window{Used: 24, Reset: hours}},
+			status: Claude{Session: &window{Used: 24, Reset: hours}, ctxUsed: 8, ctxTokens: 80_000},
 			left:   "SESSION: 24% (" + fmtTime(hours) + ")",
-			right:  "0% (0)",
+			right:  "8% (80K)",
 		},
 	}
 	for _, tt := range tests {

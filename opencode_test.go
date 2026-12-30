@@ -37,25 +37,23 @@ func TestOpencodeString(t *testing.T) {
 				Claude: Claude{Session: &window{Used: 5, Reset: hours}, termWidth: 100},
 				ErrMsg: new("AuthError — Unauthorized"),
 			},
-			left:  "ERROR: AuthError — Unauthorized",
-			right: "0% (0)",
+			left: "ERROR: AuthError — Unauthorized",
 		},
 		{
 			name: "context while a reply is running",
 			status: opencode{
 				Claude: Claude{Session: &window{Used: 5, Reset: hours}, uncached: new(20_000), termWidth: 100},
 			},
-			left:  "SESSION: 5% (" + fmtTime(hours) + ")",
-			right: "UPDATING…",
+			left: "SESSION: 5% (" + fmtTime(hours) + ")",
 		},
 		{
 			name: "narrow terminal",
 			status: opencode{
-				Claude:  Claude{Session: &window{Used: 5, Reset: hours}, termWidth: 20},
+				Claude:  Claude{Session: &window{Used: 5, Reset: hours}, ctxUsed: 2, ctxTokens: 18_000, termWidth: 22},
 				Monthly: &window{Used: 80, Reset: weeks},
 			},
 			left:  "SESSION: …",
-			right: "0% (0)",
+			right: "2% (18K)",
 		},
 		{
 			name: "long error in a narrow terminal",
@@ -63,8 +61,7 @@ func TestOpencodeString(t *testing.T) {
 				Claude: Claude{termWidth: 30},
 				ErrMsg: new("AuthError — Unauthorized"),
 			},
-			left:  "ERROR: AuthError — …",
-			right: "0% (0)",
+			left: "ERROR: AuthError — Unauthoriz…",
 		},
 	}
 	for _, tt := range tests {

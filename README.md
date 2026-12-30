@@ -143,13 +143,6 @@ Your auto-compact window, or the model's full context window if auto-compact is 
 </details>
 
 <details>
-<summary>Why does the context show <code>UPDATING…</code>?</summary>
-
-A reply is still running, and Claude Code reports no context until it finishes. This was seen with OpenCode Go. The numbers come back with the reply.
-
-</details>
-
-<details>
 <summary>What do the colors mean?</summary>
 
 | Color | Limits and context | Cache |
@@ -167,6 +160,7 @@ A reply is still running, and Claude Code reports no context until it finishes. 
 - Claude Code reports usage only after the first reply in a session.
 - `SESSION` and `WEEK` need a Claude subscription or OpenCode Go. They don't appear with a Claude API key.
 - `CACHE` is not shown for OpenCode Go.
+- The context is hidden while Claude Code reports it as zero, like in a new session, after `/compact` or after rewinding the whole conversation. It comes back with the next reply. With OpenCode Go, it can also disappear while a reply is running.
 
 </details>
 
