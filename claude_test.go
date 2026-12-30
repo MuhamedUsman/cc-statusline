@@ -39,6 +39,12 @@ func TestClaudeString(t *testing.T) {
 			right:  "5% (45K)",
 		},
 		{
+			name:   "rounded token counts",
+			status: Claude{cache: &window{Used: 91, Reset: expired}, uncached: new(62_570), ctxUsed: 99, ctxTokens: 999_600, termWidth: 100},
+			left:   "CACHE: COLD (63K)",
+			right:  "99% (1M)",
+		},
+		{
 			name:   "expired cache after compaction",
 			status: Claude{cache: &window{Used: 91, Reset: expired}, termWidth: 100},
 			left:   "CACHE: COLD (COMPACT)",

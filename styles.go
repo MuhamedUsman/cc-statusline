@@ -2,7 +2,6 @@ package main
 
 import (
 	"fmt"
-	"strconv"
 
 	"charm.land/lipgloss/v2"
 	"github.com/charmbracelet/x/ansi"
@@ -42,19 +41,4 @@ func glamorize(p float64, flip bool) string {
 		s = red
 	}
 	return s.Render(fmt.Sprintf("%.0f%%", p))
-}
-
-// formatTokens formats token counts as a human-readable string with K/M suffixes.
-// It uses white as the default color.
-func formatTokens(n int) string {
-	var s string
-	switch {
-	case n >= 1e6:
-		s = strconv.Itoa(n/1e6) + "M"
-	case n >= 1e3:
-		s = strconv.Itoa(n/1e3) + "K"
-	default:
-		s = strconv.Itoa(n)
-	}
-	return white.Render(s)
 }

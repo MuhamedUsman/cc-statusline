@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"slices"
+	"strconv"
 	"strings"
 	"time"
 
@@ -59,6 +60,21 @@ func padSections(width int, left, right string) string {
 	left = ansi.Truncate(left, width-lipgloss.Width(right), "…")
 	pad := strings.Repeat(" ", max(0, width-lipgloss.Width(left+right)))
 	return left + pad + right
+}
+
+// fmtTokens formats token counts as a human-readable string with K/M suffixes.
+// It uses white as the default color.
+func fmtTokens(n int) string {
+	var s string
+	switch {
+	case n >= 999_500:
+		s = strconv.FormatFloat(float64(n)/1e6, 'f', 0, 64) + "M"
+	case n >= 1000:
+		s = strconv.FormatFloat(float64(n)/1e3, 'f', 0, 64) + "K"
+	default:
+		s = strconv.Itoa(n)
+	}
+	return white.Render(s)
 }
 
 // fmtTime returns the human-readable string representation of the reset time
