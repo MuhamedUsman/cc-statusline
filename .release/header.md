@@ -1,5 +1,5 @@
-# No more stuck UPDATING…
+# See when your cache went cold
 
-After rewinding a whole conversation, the context stayed on `UPDATING…` until your next message. It's now hidden until Claude Code reports it again. Token counts are also rounded, so 62,570 shows as `63K` instead of `62K`.
+`CACHE: COLD` now shows the time the cache expired, like `COLD (9:00PM)`. It used to show how many tokens the next prompt would cache again, which mostly repeated the context count on the right. `COLD (TOOL-PRUNED)` is now orange instead of red.
 
 See the [README](https://github.com/MuhamedUsman/cc-statusline#readme) for installation and setup.
