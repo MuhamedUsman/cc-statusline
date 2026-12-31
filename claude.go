@@ -96,11 +96,11 @@ func (c Claude) String() string {
 	if c.cache != nil && time.Until(c.cache.Reset) <= 0 {
 		switch {
 		case c.uncached != nil:
-			override = fmt.Sprintf("%s (%s)", red.Render("COLD"), white.Render(fmtTokens(*c.uncached)))
+			override = fmt.Sprintf("%s (%s)", red.Render("COLD"), white.Render(fmtTime(c.cache.Reset)))
 		case c.uncached == nil && c.ctxUsed == 0:
 			override = fmt.Sprintf("%s (%s)", yellow.Render("COLD"), white.Render("COMPACT"))
 		default: // old tool output got cleared
-			override = fmt.Sprintf("%s (%s)", red.Render("COLD"), white.Render("TOOL-PRUNED"))
+			override = fmt.Sprintf("%s (%s)", orange.Render("COLD"), white.Render("TOOL-PRUNED"))
 		}
 		cache = c.cache.view(lblCache, true, &override)
 	}

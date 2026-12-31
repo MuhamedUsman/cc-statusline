@@ -35,13 +35,19 @@ func TestClaudeString(t *testing.T) {
 		{
 			name:   "expired cache",
 			status: Claude{cache: &window{Used: 91, Reset: expired}, uncached: new(45_000), ctxUsed: 5, ctxTokens: 45_000, termWidth: 100},
-			left:   "CACHE: COLD (45K)",
+			left:   "CACHE: COLD (" + fmtTime(expired) + ")",
 			right:  "5% (45K)",
 		},
 		{
-			name:   "rounded token counts",
-			status: Claude{cache: &window{Used: 91, Reset: expired}, uncached: new(62_570), ctxUsed: 99, ctxTokens: 999_600, termWidth: 100},
-			left:   "CACHE: COLD (63K)",
+			name:   "token count rounded to thousands",
+			status: Claude{Session: &window{Used: 24, Reset: hours}, ctxUsed: 6, ctxTokens: 62_570, termWidth: 100},
+			left:   "SESSION: 24% (" + fmtTime(hours) + ")",
+			right:  "6% (63K)",
+		},
+		{
+			name:   "token count rounded to a million",
+			status: Claude{Session: &window{Used: 24, Reset: hours}, ctxUsed: 99, ctxTokens: 999_600, termWidth: 100},
+			left:   "SESSION: 24% (" + fmtTime(hours) + ")",
 			right:  "99% (1M)",
 		},
 		{
@@ -70,12 +76,11 @@ func TestClaudeString(t *testing.T) {
 			status: Claude{
 				cache:     &window{Used: 91, Reset: expired},
 				Session:   &window{Used: 24, Reset: hours},
-				uncached:  new(45_000),
 				ctxUsed:   5,
 				ctxTokens: 45_000,
-				termWidth: 30,
+				termWidth: 38,
 			},
-			left:  "CACHE: COLD (45K)…",
+			left:  "CACHE: COLD (TOOL-PRUNED)…",
 			right: "5% (45K)",
 		},
 		{
